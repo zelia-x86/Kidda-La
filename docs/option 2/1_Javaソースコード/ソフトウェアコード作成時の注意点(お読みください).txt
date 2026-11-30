@@ -1,0 +1,16 @@
+●ソフトウェアコード作成時の注意点　※オプション課題Ⅱで新たに配布するソースコードはありません。
+　
+　「配達を完了する」機能，「顧客情報を更新する」機能のソフトウェアコード作成は，
+　次のように行います。
+
+　　・DeliveryCompleteActionクラス，CustomerModifyActionクラスは，
+　　　ベーシック課題で配布されたactionパッケージのテンプレートを使用して作成する。
+　　　
+　　・DeliveryCompleteDBAccessクラス，CustomerModifyDBAccessクラスは，
+　　　ベーシック課題で配布されたdaoパッケージのテンプレートを使用して作成する。
+　　　
+　
+
+　　
+　　
+

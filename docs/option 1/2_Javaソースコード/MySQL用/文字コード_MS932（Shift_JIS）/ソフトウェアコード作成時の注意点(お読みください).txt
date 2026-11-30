@@ -1,0 +1,30 @@
+●ソフトウェアコード作成時の注意点
+　
+　「注文を登録する」機能，「配達を確認する」機能のソフトウェアコード作成は，次の
+　ように行います。
+
+　　・OrderInputDisplayActionクラスは，actionパッケージに上書きする。
+　　
+　　・ItemMenuDisplayActionクラス，OrderRegisterActionクラス，
+　　　DeliveryConfirmActionクラスは，ベーシック課題で配布されたactionパッケージ
+　　　のテンプレートを使用して作成する。
+
+　　・ControlDBAccessクラスは，daoパッケージにコピーして作成する。
+　　
+　　・OrderInputDisplayDBAccessクラスは，daoパッケージに上書きする。　　
+　　
+　　・ItemMenuDisplayDBAccessクラス，OrderConfirmDBAccessクラス，OrderRegister-
+　　　DBAccessクラス，TaxSearchDBAccessクラス，DeliveryConfirmDBAccessクラスは，
+　　　ベーシック課題で配布されたdaoパッケージのテンプレートを使用して作成する。
+　　　
+　　・Itemクラス，Taxクラス，OrderDetailクラスは，ベーシック課題で配布された
+　　　modelパッケージのテンプレートを使用して作成する。
+
+
+　　
+
+　　
+
+　　
+　　
+
