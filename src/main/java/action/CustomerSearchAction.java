@@ -3,6 +3,7 @@ package action;
 import java.util.ArrayList;
 
 import model.Customer;
+import model.OrderControlUtility;
 import dao.CustomerSearchDBAccess;
 
 public class CustomerSearchAction {
@@ -23,18 +24,6 @@ public class CustomerSearchAction {
 			arr = search.searchCustomer(data[0], data[1]);
 		}
 
-		String[][] ret = new String[arr.size()][];
-		int cnt = 0;
-		for (Customer cus : arr) {
-			String[] row = {
-				Integer.toString(cus.getCustId()),
-				cus.getCustName(),
-				cus.getKana(),
-				cus.getAddress()
-			};
-			ret[cnt++] = row;
-		}
-
-		return ret;
+		return OrderControlUtility.customerToArray(arr);
 	}
 }
