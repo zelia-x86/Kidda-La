@@ -2,15 +2,15 @@ package action;
 
 import java.util.ArrayList;
 
+import dao.CustomerSearchDBAccess;
 import model.Customer;
 import model.OrderControlUtility;
-import dao.CustomerSearchDBAccess;
 
 public class CustomerSearchAction {
 
 	public String[][] execute(String[] data) throws Exception {
-		data[0] = data[0].strip().replaceAll("[　\\s]+", " ");
-		data[1] = data[1].strip().replaceAll("[　\\s]+", " ");
+		data[0] = data[0].strip().replaceAll("[　\\s]+", "");
+		data[1] = data[1].strip().replaceAll("[　\\s]+", "");
 
 		ArrayList<Customer> arr = new ArrayList<Customer>();
 
