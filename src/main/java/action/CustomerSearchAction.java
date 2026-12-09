@@ -2,14 +2,15 @@ package action;
 
 import java.util.ArrayList;
 
-import model.Customer;
 import dao.CustomerSearchDBAccess;
+import model.Customer;
+import model.OrderControlUtility;
 
 public class CustomerSearchAction {
 
 	public String[][] execute(String[] data) throws Exception {
-		data[0] = data[0].strip().replaceAll("[　\\s]+", " ");
-		data[1] = data[1].strip().replaceAll("[　\\s]+", " ");
+		data[0] = data[0].strip().replaceAll("[　\\s]+", "");
+		data[1] = data[1].strip().replaceAll("[　\\s]+", "");
 
 		ArrayList<Customer> arr = new ArrayList<Customer>();
 
@@ -23,18 +24,6 @@ public class CustomerSearchAction {
 			arr = search.searchCustomer(data[0], data[1]);
 		}
 
-		String[][] ret = new String[arr.size()][];
-		int cnt = 0;
-		for (Customer cus : arr) {
-			String[] row = {
-				Integer.toString(cus.getCustId()),
-				cus.getCustName(),
-				cus.getKana(),
-				cus.getAddress()
-			};
-			ret[cnt++] = row;
-		}
-
-		return ret;
+		return OrderControlUtility.customerToArray(arr);
 	}
 }
