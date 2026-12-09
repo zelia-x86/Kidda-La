@@ -18,6 +18,8 @@ public class OrderDetail {
 	private Tax tax;
 	private int status;
 
+	public OrderDetail () {}
+
 	public OrderDetail(long no, Customer customer, Item item, String orderDate,
 			int quantity, Tax tax, int status) {
 		this.no = no;
@@ -58,6 +60,10 @@ public class OrderDetail {
 		return this.status;
 	}
 	
+	public void setNo (int no) {
+		this.no = no;
+	}
+
 	public void setCustomer(Customer customer) {
 		this.customer = customer;
 	}
