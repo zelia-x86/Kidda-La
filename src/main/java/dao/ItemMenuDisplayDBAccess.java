@@ -43,10 +43,10 @@ public class ItemMenuDisplayDBAccess extends ControlDBAccess {
             while (rs.next()) {
 
                 Item item = new Item(
-                    rs.getString("item_id"),
-                    rs.getString("item_name"),
-                    rs.getString("size"),
-                    rs.getInt("price")
+                    rs.getString("ITEMID"),
+                    rs.getString("ITEMNAME"),
+                    rs.getString("SIZE"),
+                    rs.getInt("PRICE")
                 );
 
                 itemList.add(item);

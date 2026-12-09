@@ -9,14 +9,82 @@
 
 package dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
 
+import model.Customer;
+import model.Item;
 import model.OrderDetail;
+import model.Tax;
 
-public class OrderConfirmDBAccess {
+public class OrderConfirmDBAccess extends ControlDBAccess {
 
 	public ArrayList<OrderDetail> searchOrderByCustId(int custId) throws Exception {
+		
+		ArrayList<OrderDetail> orderDetailList = new ArrayList<OrderDetail>();
+		
+		String sql = "SELECT * FROM ORDERDETAIL ";
 
-		return null;
+        Connection con = null;
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        
+        try {
+
+            // データベース接続
+            con = createConnection();
+
+            // SQL文を準備
+            pstmt = con.prepareStatement(sql);
+
+            // SQL文を実行
+            rs = pstmt.executeQuery();
+            
+            Customer customer = new Customer();
+            customer.setCustId(rs.getInt("CUSTID"));
+            
+            Item item = new Item();
+            item.setItemId(rs.getString("ITEMID"));
+            
+            Tax tax = new Tax();
+            tax.setTaxId(rs.getInt("TAXID"));
+
+            // 検索結果を取得
+            while (rs.next()) {
+
+                OrderDetail orderdetail = new OrderDetail(
+                		rs.getLong("NO"),
+                	    customer,
+                	    item,
+                	    rs.getString("ORDERDATE"),
+                	    rs.getInt("QUANTITY"),
+                	    tax,
+                	    rs.getInt("STATUS")
+
+                );
+
+                orderDetailList.add(orderdetail);
+            }
+
+        } finally {
+
+            // リソースを解放
+            if (rs != null) {
+                rs.close();
+            }
+
+            if (pstmt != null) {
+                pstmt.close();
+            }
+
+            if (con != null) {
+                closeConnection(con);
+            }
+        }
+
+        return orderDetailList;
+   
 	}
 }
