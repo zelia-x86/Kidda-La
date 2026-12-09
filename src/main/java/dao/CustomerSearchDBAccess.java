@@ -1,7 +1,6 @@
 package dao;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -9,32 +8,7 @@ import java.util.ArrayList;
 
 import model.Customer;
 
-public class CustomerSearchDBAccess {
-    private Connection createConnection () throws Exception {
-        Connection con = null;
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection(
-                "jdbc:mysql://localhost:65534/KIDDA_LA",
-                "user1",
-                "pass1"
-            );
-        } catch (SQLException e) {
-            throw new Exception("【エラー】\nDB接続処理に失敗しました！\n管理者に連絡してください。");
-        } catch (ClassNotFoundException e) {
-            throw new Exception("【エラー】\nDB接続処理に失敗しました！\n管理者に連絡してください。");
-        }
-        return con;
-    }
-
-    private void closeConnection (Connection con) throws Exception {
-        try {
-            con.close();
-        } catch (SQLException e) {
-            throw new Exception("【エラー】\nデータベース処理失敗しました！");
-        }
-    }
-
+public class CustomerSearchDBAccess extends ControlDBAccess {
     public ArrayList<Customer> searchCustomerByTel (String tel) throws Exception {
         String sql = "SELECT * from CUSTOMER WHERE TEL = ?";
         Connection con = this.createConnection();
