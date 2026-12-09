@@ -25,13 +25,11 @@ public class ItemMenuDisplayDBAccess extends ControlDBAccess {
         String sql = "SELECT * FROM ITEM;";
 
         Connection con = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
 
         try {
             con = createConnection();
-            pstmt = con.prepareStatement(sql);
-            rs = pstmt.executeQuery();
+            PreparedStatement pstmt = con.prepareStatement(sql);
+            ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
                 Item item = new Item(
@@ -44,9 +42,8 @@ public class ItemMenuDisplayDBAccess extends ControlDBAccess {
                 itemList.add(item);
             }
         } finally {
-            if (rs != null) rs.close();
-            if (pstmt != null) pstmt.close();
-            if (con != null) closeConnection(con);
+            if (con != null)
+                closeConnection(con);
         }
 
         return itemList;

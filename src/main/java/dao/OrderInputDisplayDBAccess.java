@@ -9,12 +9,37 @@
 
 package dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
 import model.Customer;
 
-public class OrderInputDisplayDBAccess {
+public class OrderInputDisplayDBAccess extends ControlDBAccess {
 
 	public Customer searchCustomerById(int custId) throws Exception {
+		String sql = "SELECT * FROM CUSTOMER WHERE CUSTID = ?";
+		Connection con = this.createConnection();
+		Customer customer = null;
 
-		return null;
+		try {
+			PreparedStatement stmt = con.prepareStatement(sql);
+			stmt.setInt(1, custId);
+			ResultSet rs = stmt.executeQuery();
+			if (rs.next() == true) {				
+                customer = new Customer(
+                    rs.getInt("CUSTID"),
+                    rs.getString("CUSTNAME"),
+                    rs.getString("KANA"),
+                    rs.getString("TEL"),
+                    rs.getString("ADDRESS")
+                );
+			}
+		} finally {
+            if (con != null)
+				closeConnection(con);
+        }
+
+		return customer;
 	}
 }
