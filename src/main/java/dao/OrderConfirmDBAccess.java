@@ -42,12 +42,13 @@ public class OrderConfirmDBAccess extends ControlDBAccess {
             // SQL文を実行
             rs = pstmt.executeQuery();
             
+            //CUSTIDを取得
             Customer customer = new Customer();
             customer.setCustId(rs.getInt("CUSTID"));
-            
+            //ITEMIDを取得
             Item item = new Item();
             item.setItemId(rs.getString("ITEMID"));
-            
+            //TAXIDを取得
             Tax tax = new Tax();
             tax.setTaxId(rs.getInt("TAXID"));
 
