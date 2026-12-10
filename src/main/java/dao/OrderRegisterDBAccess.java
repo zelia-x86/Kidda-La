@@ -12,18 +12,14 @@ package dao;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.util.ArrayList;
 
-import model.Customer;
-import model.Item;
 import model.OrderDetail;
-import model.Tax;
 
 public class OrderRegisterDBAccess extends ControlDBAccess {
 
     public void registerOrder(ArrayList<OrderDetail> list) throws Exception {
-        String sql = "INSERT INTO ORDERDETAIL VALUES(?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO ORDERDETAIL(CUSTID, ITEMID, ORDERDATE, QUANTITY, TAXID, STATUS) VALUES(?, ?, ?, ?, ?, ?)";
         System.err.println("sql: " + sql);
         Connection con = this.createConnection();
         con.setAutoCommit(false);

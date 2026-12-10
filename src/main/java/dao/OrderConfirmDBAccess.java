@@ -28,7 +28,7 @@ public class OrderConfirmDBAccess extends ControlDBAccess {
                 JOIN CUSTOMER c ON od.CUSTID = c.CUSTID
                 JOIN ITEM i     ON od.ITEMID = i.ITEMID
                 JOIN TAX t      ON od.TAXID = t.TAXID
-                WHERE od.CUSTID = ? AND od.STATUS = 0
+                WHERE od.CUSTID = ? AND od.STATUS = 1
         """;
         System.err.println("sql: " + sql);
         Connection con = this.createConnection();
