@@ -9,14 +9,71 @@
 
 package dao;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.util.ArrayList;
+import java.util.Objects;
 
+import model.Customer;
+import model.Item;
 import model.OrderDetail;
+import model.Tax;
 
-public class OrderConfirmDBAccess {
+public class OrderConfirmDBAccess extends ControlDBAccess {
 
 	public ArrayList<OrderDetail> searchOrderByCustId(int custId) throws Exception {
+		String sql = "SELECT" + //
+		"    od.*," + //
+		"    c.*," + //
+		"    i.*," + //
+		"    t.*" + //
+		"FROM ORDERDETAIL od" + //
+		"JOIN CUSTOMER c ON od.CUSTID = c.CUSTID" + //
+		"JOIN ITEM i     ON od.ITEMID = i.ITEMID" + //
+		"JOIN TAX t      ON od.TAXID = t.TAXID" + //
+		"WHERE od.CUSTID = ?;";
+		System.err.println("sql: " + sql);
+        Connection con = this.createConnection();
+		ArrayList<OrderDetail> orderDetails = new ArrayList<>();
 
-		return null;
+        try {
+            PreparedStatement stmt = con.prepareStatement(sql);
+			stmt.setInt(1, custId);
+            ResultSet rs = stmt.executeQuery();
+
+			while (rs.next()) {
+				Customer customer = new Customer(
+                    rs.getInt("c.CUSTID"),
+                    rs.getString("c.CUSTNAME"),
+                    rs.getString("c.KANA"),
+                    rs.getString("c.TEL"),
+                    rs.getString("c.ADDRESS")
+                );
+				Item item = new Item(
+                    rs.getString("i.ITEMID"),
+                    rs.getString("i.ITEMNAME"),
+                    rs.getString("i.SIZE"),
+                    rs.getInt("i.PRICE")
+                );
+				Tax tax = new Tax(
+					rs.getInt("t.TAXID"),
+					rs.getDouble("t.RATE"),
+					Objects.toString(rs.getDate("ENDDATE"), null)
+				);
+				orderDetails.add(new OrderDetail(
+					rs.getInt("od.NO"),
+					customer,
+					item,
+					rs.getDate("od.ORDERDATE").toString(),
+					rs.getInt("od.QUANTITY"), 
+					tax,
+					rs.getInt("od.STATUS")));
+			}
+        } finally {
+            if (con != null)
+                closeConnection(con);
+        }
+		return orderDetails;
 	}
 }

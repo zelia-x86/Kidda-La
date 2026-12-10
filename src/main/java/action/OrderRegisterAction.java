@@ -9,11 +9,20 @@
 package action;
 import java.util.ArrayList;
 
+import dao.OrderRegisterDBAccess;
+import dao.TaxSearchDBAccess;
 import model.OrderDetail;
+import model.Tax;
 public class OrderRegisterAction {
 	
 	public ArrayList<OrderDetail> execute(ArrayList<OrderDetail> orderDetailList) throws Exception {
-
-		return null;
+		OrderRegisterDBAccess daoRegister = new OrderRegisterDBAccess();
+		TaxSearchDBAccess daoTax = new TaxSearchDBAccess();
+		Tax tax = daoTax.searchCurrentTax();
+		for (OrderDetail orderDetail : orderDetailList) {
+			orderDetail.setTax(tax);
+		}
+		daoRegister.registerOrder(orderDetailList);
+		return orderDetailList;
 	}
 }
