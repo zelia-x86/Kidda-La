@@ -12,6 +12,7 @@ package dao;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 
 import model.Customer;
 
@@ -26,7 +27,7 @@ public class OrderInputDisplayDBAccess extends ControlDBAccess {
 			PreparedStatement stmt = con.prepareStatement(sql);
 			stmt.setInt(1, custId);
 			ResultSet rs = stmt.executeQuery();
-			if (rs.next() == true) {				
+			if (rs.next()) {				
                 customer = new Customer(
                     rs.getInt("CUSTID"),
                     rs.getString("CUSTNAME"),
@@ -35,6 +36,8 @@ public class OrderInputDisplayDBAccess extends ControlDBAccess {
                     rs.getString("ADDRESS")
                 );
 			}
+		} catch (SQLException e) {
+			throw new Exception("顧客情報検索処理に失敗しました！管理者に連絡してください。");
 		} finally {
             if (con != null)
 				closeConnection(con);
