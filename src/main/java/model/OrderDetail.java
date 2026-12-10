@@ -57,5 +57,26 @@ public class OrderDetail {
 	public int getStatus () {
 		return this.status;
 	}
-
+	//setters
+	public void setNo(long no) {
+		this.no=no;
+	}
+	public void setCustomer(Customer customer) {
+		this.customer=customer;
+	}
+	public void setItem(Item item) {
+		this.item=item;
+	}
+	public void setOrderDate(String orderDate) {
+		this.orderDate=orderDate;
+	}
+	public void setQuantity(int quantity) {
+		this.quantity=quantity;
+	}
+	public void setTax(Tax tax) {
+		this.tax=tax;
+	}
+	public void setStatus(int status) {
+		this.status=status;
+	}
 }

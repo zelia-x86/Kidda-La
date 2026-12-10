@@ -22,7 +22,7 @@ public class Item {
 		this.size = size;
 		this.price = price;
 	}
-
+	//getters
 	public String getItemId() {
 		return this.itemId;
 	}
@@ -38,7 +38,7 @@ public class Item {
 	public int getPrice() {
 		return this.price;
 	}
-	
+	//setters
 	public void setItemId (String itemId) {
 		this.itemId = itemId;
 	}
