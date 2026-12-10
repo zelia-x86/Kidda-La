@@ -22,41 +22,38 @@ import model.Tax;
 
 public class OrderConfirmDBAccess extends ControlDBAccess {
 
-	public ArrayList<OrderDetail> searchOrderByCustId(int custId) throws Exception {
-		String sql = "SELECT" + //
-		"    od.*," + //
-		"    c.*," + //
-		"    i.*," + //
-		"    t.*" + //
-		"FROM ORDERDETAIL od" + //
-		"JOIN CUSTOMER c ON od.CUSTID = c.CUSTID" + //
-		"JOIN ITEM i     ON od.ITEMID = i.ITEMID" + //
-		"JOIN TAX t      ON od.TAXID = t.TAXID" + //
-		"WHERE od.CUSTID = ?;";
-		System.err.println("sql: " + sql);
+    public ArrayList<OrderDetail> searchOrderByCustId(int custId) throws Exception {
+        String sql = """
+            SELECT * FROM ORDERDETAIL od
+                JOIN CUSTOMER c ON od.CUSTID = c.CUSTID
+                JOIN ITEM i     ON od.ITEMID = i.ITEMID
+                JOIN TAX t      ON od.TAXID = t.TAXID
+                WHERE od.CUSTID = ? AND od.STATUS = 0
+        """;
+        System.err.println("sql: " + sql);
         Connection con = this.createConnection();
-		ArrayList<OrderDetail> orderDetails = new ArrayList<>();
+        ArrayList<OrderDetail> orderDetails = new ArrayList<>();
 
         try {
             PreparedStatement stmt = con.prepareStatement(sql);
-			stmt.setInt(1, custId);
+            stmt.setInt(1, custId);
             ResultSet rs = stmt.executeQuery();
 
-			while (rs.next()) {
-				Customer customer = new Customer(
+            while (rs.next()) {
+                Customer customer = new Customer(
                     rs.getInt("c.CUSTID"),
                     rs.getString("c.CUSTNAME"),
                     rs.getString("c.KANA"),
                     rs.getString("c.TEL"),
                     rs.getString("c.ADDRESS")
                 );
-				Item item = new Item(
+                Item item = new Item(
                     rs.getString("i.ITEMID"),
                     rs.getString("i.ITEMNAME"),
                     rs.getString("i.SIZE"),
                     rs.getInt("i.PRICE")
                 );
-				Tax tax = new Tax(
+                Tax tax = new Tax(
 					rs.getInt("t.TAXID"),
 					rs.getDouble("t.RATE"),
 					Objects.toString(rs.getDate("ENDDATE"), null)

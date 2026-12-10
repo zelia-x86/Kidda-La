@@ -20,40 +20,39 @@ import model.OrderDetail;
 
 public class DeliveryConfirmDBAccess extends ControlDBAccess {
 
-	public ArrayList<OrderDetail> searchDeliveryByCustId(int custId) throws Exception {
-		String sql = "SELECT * FROM ORDERDETAIL WHERE CUSTID = ?";
-		System.err.println("sql: " + sql);
+    public ArrayList<OrderDetail> searchDeliveryByCustId(int custId) throws Exception {
+        String sql = "SELECT * FROM ORDERDETAIL WHERE CUSTID = ?";
+        System.err.println("sql: " + sql);
         Connection con = this.createConnection();
 
-		try {
+        try {
             PreparedStatement stmt = con.prepareStatement(sql);
-			stmt.setInt(1, custId);
-			ResultSet rs = stmt.executeQuery();
+            stmt.setInt(1, custId);
+            ResultSet rs = stmt.executeQuery();
 
-			ArrayList<OrderDetail> orderDetails = new ArrayList<>();
+            ArrayList<OrderDetail> orderDetails = new ArrayList<>();
 
-			while (rs.next()) {
-								
-			}
+            while (rs.next()) {
+            }
 
 
-			for (OrderDetail orderDetail : list) {
-				stmt.setInt(1, orderDetail.getCustomer().getCustId());
-				stmt.setString(2, orderDetail.getItem().getItemId());
-				stmt.setDate(3, Date.valueOf(orderDetail.getOrderDate()));
-				stmt.setInt(4, orderDetail.getQuantity());
-				stmt.setInt(5, orderDetail.getTax().getTaxId());
-				stmt.setInt(6, orderDetail.getStatus());
+            for (OrderDetail orderDetail : list) {
+                stmt.setInt(1, orderDetail.getCustomer().getCustId());
+                stmt.setString(2, orderDetail.getItem().getItemId());
+                stmt.setDate(3, Date.valueOf(orderDetail.getOrderDate()));
+                stmt.setInt(4, orderDetail.getQuantity());
+                stmt.setInt(5, orderDetail.getTax().getTaxId());
+                stmt.setInt(6, orderDetail.getStatus());
 
-				stmt.addBatch();
-			}
-			stmt.executeBatch();
-			con.commit();
+                stmt.addBatch();
+            }
+            stmt.executeBatch();
+            con.commit();
         } finally {
             if (con != null)
                 closeConnection(con);
         }
 
-		return null;
-	}
+        return null;
+    }
 }

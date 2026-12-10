@@ -14,15 +14,14 @@ import dao.TaxSearchDBAccess;
 import model.OrderDetail;
 import model.Tax;
 public class OrderRegisterAction {
-	
-	public ArrayList<OrderDetail> execute(ArrayList<OrderDetail> orderDetailList) throws Exception {
-		OrderRegisterDBAccess daoRegister = new OrderRegisterDBAccess();
-		TaxSearchDBAccess daoTax = new TaxSearchDBAccess();
-		Tax tax = daoTax.searchCurrentTax();
-		for (OrderDetail orderDetail : orderDetailList) {
-			orderDetail.setTax(tax);
-		}
-		daoRegister.registerOrder(orderDetailList);
-		return orderDetailList;
-	}
+    public ArrayList<OrderDetail> execute(ArrayList<OrderDetail> orderDetailList) throws Exception {
+        OrderRegisterDBAccess daoRegister = new OrderRegisterDBAccess();
+        TaxSearchDBAccess daoTax = new TaxSearchDBAccess();
+        Tax tax = daoTax.searchCurrentTax();
+        for (OrderDetail orderDetail : orderDetailList) {
+            orderDetail.setTax(tax);
+        }
+        daoRegister.registerOrder(orderDetailList);
+        return orderDetailList;
+    }
 }
