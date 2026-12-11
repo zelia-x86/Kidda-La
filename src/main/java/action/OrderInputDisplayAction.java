@@ -19,8 +19,6 @@ public class OrderInputDisplayAction {
 		int intCustId = Integer.parseInt(custId);
 
 		OrderInputDisplayDBAccess oidDao = new OrderInputDisplayDBAccess();
-		Customer customer = oidDao.searchCustomerById(intCustId);
-
-		return customer;
+		return oidDao.searchCustomerById(intCustId);
 	}
 }
