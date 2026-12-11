@@ -7,11 +7,12 @@
  * 修正日　：
  */
 package action;
+import dao.CustomerModifyDBAccess;
 import model.Customer;
 public class CustomerModifyAction {
 	
 	public int execute(Customer customer) throws Exception {
-
-		return 0;
+		CustomerModifyDBAccess dao = new CustomerModifyDBAccess();
+		return dao.modifyCustomer(customer);
 	}
 }

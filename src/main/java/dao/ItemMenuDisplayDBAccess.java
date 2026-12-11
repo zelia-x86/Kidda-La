@@ -19,19 +19,14 @@ import model.Item;
 public class ItemMenuDisplayDBAccess extends ControlDBAccess {
 	
 	public ArrayList<Item> searchAllItem() throws Exception {
-
-        ArrayList<Item> itemList = new ArrayList<Item>();
-
         String sql = "SELECT * FROM ITEM;";
+        ArrayList<Item> itemList = new ArrayList<>();
 
-        Connection con = null;
-        PreparedStatement pstmt = null;
-        ResultSet rs = null;
+        Connection con = this.createConnection();
 
         try {
-            con = createConnection();
-            pstmt = con.prepareStatement(sql);
-            rs = pstmt.executeQuery();
+            PreparedStatement stmt = con.prepareStatement(sql);
+            ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
                 Item item = new Item(
@@ -44,9 +39,8 @@ public class ItemMenuDisplayDBAccess extends ControlDBAccess {
                 itemList.add(item);
             }
         } finally {
-            if (rs != null) rs.close();
-            if (pstmt != null) pstmt.close();
-            if (con != null) closeConnection(con);
+            if (con != null)
+                closeConnection(con);
         }
 
         return itemList;

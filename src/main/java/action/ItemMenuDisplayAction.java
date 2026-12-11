@@ -9,10 +9,13 @@
 
 package action;
 
+import dao.ItemMenuDisplayDBAccess;
+import model.OrderControlUtility;
+
 public class ItemMenuDisplayAction {
 
 	public String[][] execute()  throws Exception {
-
-		return null;
+		ItemMenuDisplayDBAccess daoAccess = new ItemMenuDisplayDBAccess();
+		return OrderControlUtility.itemToArray(daoAccess.searchAllItem());
 	}
 }

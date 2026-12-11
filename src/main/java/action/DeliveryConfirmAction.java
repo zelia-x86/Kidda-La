@@ -9,11 +9,11 @@
 package action;
 import java.util.ArrayList;
 
+import dao.DeliveryConfirmDBAccess;
 import model.OrderDetail;
 public class DeliveryConfirmAction {
-	
 	public ArrayList<OrderDetail> execute(int custId) throws Exception {
-
-		return null;
+		DeliveryConfirmDBAccess dao = new DeliveryConfirmDBAccess();
+		return dao.searchDeliveryByCustId(custId);
 	}
 }

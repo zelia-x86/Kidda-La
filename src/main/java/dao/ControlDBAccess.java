@@ -9,7 +9,7 @@ public class ControlDBAccess {
     protected Connection createConnection() throws Exception {
         Connection con = null;
         try {
-            Class.forName("com.mysql.jdbc.Driver");
+            Class.forName("com.mysql.cj.jdbc.Driver");
             con = DriverManager.getConnection(
                 "jdbc:mysql://localhost:65534/KIDDA_LA",
                 "user1",
