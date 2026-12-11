@@ -23,9 +23,9 @@ public class OrderConfirmDBAccess extends ControlDBAccess {
 
 	public ArrayList<OrderDetail> searchOrderByCustId(int custId) throws Exception {
 		
-		ArrayList<OrderDetail> orderDetailList = new ArrayList<OrderDetail>();
+		ArrayList<OrderDetail> orderDetailList = new ArrayList<>();
 		
-		String sql = "SELECT * FROM ORDERDETAIL ";
+		String sql = "SELECT * FROM ORDERDETAIL WHERE CUSTID = ?";
 
         Connection con = null;
         PreparedStatement pstmt = null;
@@ -38,22 +38,24 @@ public class OrderConfirmDBAccess extends ControlDBAccess {
 
             // SQL文を準備
             pstmt = con.prepareStatement(sql);
+            
+            pstmt.setInt(1, custId);
 
             // SQL文を実行
             rs = pstmt.executeQuery();
-            
-            //CUSTIDを取得
-            Customer customer = new Customer();
-            customer.setCustId(rs.getInt("CUSTID"));
-            //ITEMIDを取得
-            Item item = new Item();
-            item.setItemId(rs.getString("ITEMID"));
-            //TAXIDを取得
-            Tax tax = new Tax();
-            tax.setTaxId(rs.getInt("TAXID"));
-
+           
             // 検索結果を取得
             while (rs.next()) {
+            	
+            		//CUSTIDを取得
+                Customer customer = new Customer();
+                customer.setCustId(rs.getInt("CUSTID"));
+                //ITEMIDを取得
+                Item item = new Item();
+                item.setItemId(rs.getString("ITEMID"));
+                //TAXIDを取得
+                Tax tax = new Tax();
+                tax.setTaxId(rs.getInt("TAXID"));
 
                 OrderDetail orderdetail = new OrderDetail(
                 		rs.getLong("NO"),
