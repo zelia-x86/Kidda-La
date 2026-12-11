@@ -30,7 +30,6 @@ public class OrderConfirmDBAccess extends ControlDBAccess {
                 JOIN TAX t      ON od.TAXID = t.TAXID
                 WHERE od.CUSTID = ? AND od.STATUS = 1
         """;
-        System.err.println("sql: " + sql);
         Connection con = this.createConnection();
         ArrayList<OrderDetail> orderDetails = new ArrayList<>();
 

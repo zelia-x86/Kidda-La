@@ -19,8 +19,11 @@ import model.Tax;
 public class TaxSearchDBAccess extends ControlDBAccess {
 
 	public Tax searchCurrentTax() throws Exception {
-        String sql = "SELECT * FROM TAX WHERE ENDDATE IS NULL OR NOT (ENDDATE <= CURRENT_DATE);";
-		System.err.println("sql: "+ sql);
+		String sql = """
+			SELECT * FROM TAX
+				WHERE ENDDATE IS NULL
+					OR NOT (ENDDATE <= CURRENT_DATE)
+		""";
         Connection con = this.createConnection();
 		Tax tax = null;
 

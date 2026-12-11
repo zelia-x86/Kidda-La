@@ -24,7 +24,6 @@ public class CustomerModifyDBAccess extends ControlDBAccess {
 					ADDRESS = ?
 				WHERE CUSTID = ?
         """;
-        System.err.println("sql: " + sql);
         Connection con = this.createConnection();
 		
 		int ret = 0;

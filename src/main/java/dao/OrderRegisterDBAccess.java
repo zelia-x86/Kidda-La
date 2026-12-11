@@ -19,8 +19,10 @@ import model.OrderDetail;
 public class OrderRegisterDBAccess extends ControlDBAccess {
 
     public void registerOrder(ArrayList<OrderDetail> list) throws Exception {
-        String sql = "INSERT INTO ORDERDETAIL(CUSTID, ITEMID, ORDERDATE, QUANTITY, TAXID, STATUS) VALUES(?, ?, ?, ?, ?, ?)";
-        System.err.println("sql: " + sql);
+        String sql = """
+            INSERT INTO ORDERDETAIL (CUSTID, ITEMID, ORDERDATE, QUANTITY, TAXID, STATUS)
+                VALUES (?, ?, ?, ?, ?, ?)
+        """;
         Connection con = this.createConnection();
         con.setAutoCommit(false);
 

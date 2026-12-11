@@ -16,7 +16,6 @@ public class DeliveryCompleteDBAccess extends ControlDBAccess {
 
 	public int completeDeliveryByCustId(int custId) throws Exception {
         String sql = "UPDATE ORDERDETAIL SET STATUS = 0 WHERE CUSTID = ? AND STATUS = 1";
-        System.err.println("sql: " + sql);
         Connection con = this.createConnection();
 		
 		int ret = 0;
@@ -29,7 +28,6 @@ public class DeliveryCompleteDBAccess extends ControlDBAccess {
             if (con != null)
                 closeConnection(con);
         }
-		System.err.println("ret: " + ret);
         return ret;
 	}
 }
