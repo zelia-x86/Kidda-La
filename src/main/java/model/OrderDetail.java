@@ -18,6 +18,8 @@ public class OrderDetail {
 	private Tax tax;
 	private int status;
 
+	public OrderDetail () {}
+
 	public OrderDetail(long no, Customer customer, Item item, String orderDate,
 			int quantity, Tax tax, int status) {
 		this.no = no;
@@ -29,7 +31,7 @@ public class OrderDetail {
 		this.status = status;
 	
 	}
-
+	
 	public Item getItem() {
 		return this.item;
 	}
@@ -57,5 +59,32 @@ public class OrderDetail {
 	public int getStatus () {
 		return this.status;
 	}
+	
+	public void setNo (int no) {
+		this.no = no;
+	}
 
+	public void setCustomer(Customer customer) {
+		this.customer = customer;
+	}
+	
+	public void setItem(Item item) {
+		this.item = item;
+	}
+	
+	public void setOrderDate(String orderDate) {
+		this.orderDate= orderDate;
+	}
+	
+	public void setQuantity(int quantity) {
+		this.quantity = quantity;
+	}
+	
+	public void setTax(Tax tax) {
+		this.tax = tax;
+	}
+	
+	public void setStatus(int status) {
+		this.status = status;
+	}
 }

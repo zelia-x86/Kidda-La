@@ -9,10 +9,25 @@
 
 package dao;
 
-public class DeliveryCompleteDBAccess {
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+public class DeliveryCompleteDBAccess extends ControlDBAccess {
 
 	public int completeDeliveryByCustId(int custId) throws Exception {
+        String sql = "UPDATE ORDERDETAIL SET STATUS = 0 WHERE CUSTID = ? AND STATUS = 1";
+        Connection con = this.createConnection();
+		
+		int ret = 0;
 
-		return 0;
+        try {
+            PreparedStatement stmt = con.prepareStatement(sql);
+            stmt.setInt(1, custId);
+            ret = stmt.executeUpdate();
+        } finally {
+            if (con != null)
+                closeConnection(con);
+        }
+        return ret;
 	}
 }

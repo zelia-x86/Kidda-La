@@ -10,11 +10,17 @@
 package action;
 
 import model.Customer;
+import dao.OrderInputDisplayDBAccess;
 
 public class OrderInputDisplayAction {
 
 	public Customer execute(String custId) throws Exception {
 
-		return null;
+		int intCustId = Integer.parseInt(custId);
+
+		OrderInputDisplayDBAccess oidDao = new OrderInputDisplayDBAccess();
+		Customer customer = oidDao.searchCustomerById(intCustId);
+
+		return customer;
 	}
 }
