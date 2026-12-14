@@ -1,6 +1,7 @@
-
 @startuml UC02
 hide footbox
+!theme plain
+
 skinparam responseMessageBelowArrow true
 skinparam BoxPadding 10
 skinparam NoteBackgroundColor white
@@ -17,147 +18,26 @@ skinparam SequenceGroupBorderColor black
 participant "OrderInput\n.jsp" as JSP
 participant "KiddaLa\nController" as Controller
 
-participant "CustomerSearch\nAction" as actionCustomerSearch
 participant OrderInputDisplayAction as actionOrderInputDisplay
-participant ItemMenuDisplayAction as actionItemMenuDisplayAction
-
-participant "CustomerSearch\nDBAccess" as daoCustomerSearch
 participant OrderInputDisplayDBAccess as daoOrderInputDisplayDBAccess
+
+participant "Customer" as Customer
+
+participant ItemMenuDisplayAction as actionItemMenuDisplayAction
 participant ItemMenuDisplayDBAccess as daoItemMenuDisplayDBAccess
+participant Item
 
-participant "    Customer    \n" as Customer
 participant "OrderControl\nUtility" as Utility
-
-JSP -> Controller : doPost(\nreq:HttpServletRequest,\nres:HttpServletResponse):void
-activate JSP
-activate Controller
-
-note right of JSP
-  command="CustomerSearch"
-end note
-
-Controller --> actionCustomerSearch : actionCustomerSearch()
-activate actionCustomerSearch
-
-Controller -> actionCustomerSearch : execute(\ndata: String[]): String[][]
-
-note right of Controller
-  data[0]=電話番号
-  data[1]=カナ
-end note
-
-actionCustomerSearch --> daoCustomerSearch : CustomerSearchDBAccess()
-activate daoCustomerSearch
-
-note over actionCustomerSearch, daoCustomerSearch
-  data[0], data[1]の半角スペースと全角スペースを取り除く
-end note
-
-deactivate daoCustomerSearch
-
-alt 電話番号（引数data[0]の値）が&#34;&#34;と等しくないかつカナ（引数data[1]の値）が&#34;&#34;と等しい
-    actionCustomerSearch -> daoCustomerSearch : searchCustomerByTel(tel: String): ArrayList<Customer>
-    activate daoCustomerSearch
-
-    note left of actionCustomerSearch
-      tel=電話番号
-    end note
-
-    note over daoCustomerSearch, Customer
-      ArrayList<Customer>インスタンスを生成する
-    end note
-
-    loop rs.next()==true
-        create Customer
-        daoCustomerSearch -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
-        ' Customer -->> daoCustomerSearch: Customerインスタンス
-    end
-
-    daoCustomerSearch -->> actionCustomerSearch: list
-    deactivate daoCustomerSearch
-else 電話番号（引数data[0]の値）が&#34;&#34;と等しいかつカナ（引数data[1]の値）が&#34;&#34;と等しくない
-
-    actionCustomerSearch -> daoCustomerSearch : searchCustomerByKana(kana: String): ArrayList<Customer>
-    activate daoCustomerSearch
-
-    note left of actionCustomerSearch
-      kana=カナ
-    end note
-
-    note over daoCustomerSearch, Customer
-      ArrayList<Customer>インスタンスを生成する
-    end note
-
-    loop rs.next()==true
-        create Customer
-        daoCustomerSearch -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
-        ' Customer -->> daoCustomerSearch: Customerインスタンス
-    end
-
-    daoCustomerSearch -->> actionCustomerSearch : list
-    deactivate daoCustomerSearch
-
-else 電話番号（引数data[0]の値）が&#34;&#34;と等しくないかつカナ（引数data[1]の値）が&#34;&#34;と等しくない
-    actionCustomerSearch -> daoCustomerSearch : searchCustomer(tel: String, kana: String): ArrayList<Customer>
-    activate daoCustomerSearch
-
-    note left of actionCustomerSearch
-      tel=電話番号
-      kana=カナ
-    end note
-
-    note over daoCustomerSearch, Customer
-      ArrayList<Customer>インスタンスを生成する
-    end note
-
-    loop rs.next()==true
-        create Customer
-        daoCustomerSearch -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
-        ' Customer -->> daoCustomerSearch: Customerインスタンス
-
-    end
-
-    daoCustomerSearch -->> actionCustomerSearch: list
-    deactivate daoCustomerSearch
-
-end
-
-opt listがnullと等しくないかつlistのサイズが0と等しくない
-
-    create Utility
-    actionCustomerSearch -> Utility : customerToArray(list: ArrayList<Customer>): String[][]
-    activate Utility
-
-    Utility -->> actionCustomerSearch : customerData
-    deactivate Utility
-
-end
-
-actionCustomerSearch -->> Controller : customerData
-deactivate actionCustomerSearch
-
-note right of Controller
-  セッションスコープに
-  customerDataを登録する
-end note
-
-Controller -->> JSP : forward
-deactivate Controller
-
-note right of JSP
-  セッションスコープから
-  customerDataを取得する
-end note
-
 
 ' orderinput
 JSP->>Controller: doGet(req:HttpServletRequest,\nres:HttpServletResponse):void
-activate Controller
+activate JSP
 Note right of JSP
   command="OrderInputDisplay", custId: int
 end note
 
 Controller-->>actionOrderInputDisplay: OrderInputDisplayAction()
+activate Controller
 activate actionOrderInputDisplay
 Controller->actionOrderInputDisplay: execute(custId: String): Customer
 
@@ -165,9 +45,14 @@ actionOrderInputDisplay-->daoOrderInputDisplayDBAccess: OrderInputDisplayDBAcces
 activate daoOrderInputDisplayDBAccess
 actionOrderInputDisplay->daoOrderInputDisplayDBAccess: searchCustomerById(custId: int)
 ' todo
+opt rs.next() == true
+create Customer
+daoOrderInputDisplayDBAccess -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
 daoOrderInputDisplayDBAccess-->>actionOrderInputDisplay: Customerオブジェクト
+end
 deactivate daoOrderInputDisplayDBAccess
-daoOrderInputDisplayDBAccess-->>Controller: Customerオブジェクト
+
+actionOrderInputDisplay-->>Controller: Customerオブジェクト
 deactivate actionOrderInputDisplay
 
 Controller-->>actionItemMenuDisplayAction: ItemMenuDisplayAction()
@@ -177,7 +62,18 @@ Controller->actionItemMenuDisplayAction: execute(): String[][]
 actionItemMenuDisplayAction-->>daoItemMenuDisplayDBAccess: ItemMenuDisplayDBAccess()
 activate daoItemMenuDisplayDBAccess
 actionItemMenuDisplayAction->daoItemMenuDisplayDBAccess: searchAllItem(): ArrayList<Item>
-' todo
+
+note over daoItemMenuDisplayDBAccess, Item
+    ArrayList<Item>インスタンスを生成する
+end note
+
+loop rs.next() == true
+    create Item
+    daoItemMenuDisplayDBAccess-->>Item: Item(itemId: String, itemName: String,\nsize: String, price: int)
+end
+
+
+
 daoItemMenuDisplayDBAccess-->>actionItemMenuDisplayAction: list
 deactivate daoItemMenuDisplayDBAccess
 
@@ -196,18 +92,6 @@ actionItemMenuDisplayAction-->>Controller: itemData
 deactivate actionItemMenuDisplayAction
 
 Controller-->>JSP: forward
-deactivate Controller
-
-' orderconfirm
-JSP->>Controller: doPost(req:HttpServletRequest,\nres:HttpServletResponse):void
-Note right of JSP
-  command="OrderRegister"
-end note
-
-activate Controller
-
-Controller-->>
-
 deactivate Controller
 deactivate JSP
 
