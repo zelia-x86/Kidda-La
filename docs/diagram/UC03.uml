@@ -1,0 +1,99 @@
+@startuml UC02
+hide footbox
+!theme plain
+
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 10
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+
+
+skinparam sequenceGroupHeaderFontStyle plain
+skinparam SequenceGroupFontStyle plain
+
+skinparam ParticipantBorderThickness 1
+skinparam SequenceGroupBorderThickness 1
+skinparam SequenceGroupBorderColor black
+
+participant "DeliveryConfirm\n.jsp" as JSP
+participant "KiddaLa\nController" as Controller
+
+participant OrderInputDisplayAction as actionOrderInputDisplay
+participant OrderInputDisplayDBAccess as daoOrderInputDisplayDBAccess
+
+participant "Customer" as Customer
+participant OrderDetail
+
+participant ItemMenuDisplayAction as actionItemMenuDisplayAction
+participant ItemMenuDisplayDBAccess as daoItemMenuDisplayDBAccess
+participant Item
+
+participant "OrderControl\nUtility" as Utility
+
+' orderinput
+JSP->>Controller: doPost(req:HttpServletRequest,\nres:HttpServletResponse): void
+activate JSP
+    Note right of JSP
+        command="OrderRegister"
+    end note
+
+Controller-->>actionOrderInputDisplay: OrderInputDisplayAction()
+activate Controller
+activate actionOrderInputDisplay
+Controller->actionOrderInputDisplay: execute(custId: String): Customer
+
+actionOrderInputDisplay-->daoOrderInputDisplayDBAccess: OrderInputDisplayDBAccess()
+activate daoOrderInputDisplayDBAccess
+actionOrderInputDisplay->daoOrderInputDisplayDBAccess: searchCustomerById(custId: int)
+' todo
+opt rs.next() == true
+create Customer
+daoOrderInputDisplayDBAccess -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
+daoOrderInputDisplayDBAccess-->>actionOrderInputDisplay: Customerオブジェクト
+end
+deactivate daoOrderInputDisplayDBAccess
+
+actionOrderInputDisplay-->>Controller: Customerオブジェクト
+deactivate actionOrderInputDisplay
+
+Controller-->>actionItemMenuDisplayAction: ItemMenuDisplayAction()
+activate actionItemMenuDisplayAction
+Controller->actionItemMenuDisplayAction: execute(): String[][]
+
+actionItemMenuDisplayAction-->>daoItemMenuDisplayDBAccess: ItemMenuDisplayDBAccess()
+activate daoItemMenuDisplayDBAccess
+actionItemMenuDisplayAction->daoItemMenuDisplayDBAccess: searchAllItem(): ArrayList<Item>
+
+note over daoItemMenuDisplayDBAccess, Item
+    ArrayList<Item>インスタンスを生成する
+end note
+
+loop rs.next() == true
+    create Item
+    daoItemMenuDisplayDBAccess-->>Item: Item(itemId: String, itemName: String,\nsize: String, price: int)
+end
+
+
+
+daoItemMenuDisplayDBAccess-->>actionItemMenuDisplayAction: list
+deactivate daoItemMenuDisplayDBAccess
+
+opt listがnullと等しくないかつlistのサイズが0と等しくない
+
+    create Utility
+    actionItemMenuDisplayAction -> Utility : itemToArray(list: ArrayList<Item>): String[][]
+    activate Utility
+
+    Utility -->> actionItemMenuDisplayAction : itemData
+    deactivate Utility
+
+end
+
+actionItemMenuDisplayAction-->>Controller: itemData
+deactivate actionItemMenuDisplayAction
+
+Controller-->>JSP: forward
+deactivate Controller
+deactivate JSP
+
+@enduml
