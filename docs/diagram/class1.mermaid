@@ -1,0 +1,57 @@
+
+classDiagram
+direction LR
+
+class CustomerSearchJSP["CustomerSearch.jsp"] {
+}
+
+class KiddaLaController {
+    #doGet(request: HttpServletRequest, response: HttpServletResponse) void
+    #doPost(request: HttpServletRequest, response: HttpServletResponse) void
+}
+
+class CustomerSearchAction {
+    +execute(data: String[]) String[][]
+}
+
+class CustomerSearchDBAccess {
+    -createConnection() Connection
+    -closeConnection(con: Connection) void
+    +searchCustomerByTel(tel: String) ArrayList~Customer~
+    +searchCustomerByKana(kana: String) ArrayList~Customer~
+    +searchCustomer(tel: String, kana: String) ArrayList~Customer~
+}
+
+class OrderControlUtility {
+    +customerToArray(list: ArrayList~Customer~) String[][]
+    +itemToArray(list: ArrayList~Item~) String[][]
+    +orderToArray(orderDetailList: ArrayList~OrderDetail~) String[][]
+    +getDate() String
+}
+
+class Customer {
+    -custId: int
+    -custName: String
+    -kana: String
+    -tel: String
+    -address: String
+    +Customer()
+    +Customer(custId: int, custName: String, kana: String, tel: String, address: String)
+    +getCustId() int
+    +getCustName() String
+    +getKana() String
+    +getTel() String
+    +getAddress() String
+    +setCustId(custId: int) void
+    +setCustName(custName: String) void
+    +setKana(kana: String) void
+    +setTel(tel: String) void
+    +setAddress(address: String) void
+}
+
+CustomerSearchJSP ..> KiddaLaController
+KiddaLaController ..> CustomerSearchAction
+CustomerSearchAction ..> CustomerSearchDBAccess
+CustomerSearchAction ..> OrderControlUtility
+CustomerSearchDBAccess ..> Customer
+OrderControlUtility ..> Customer

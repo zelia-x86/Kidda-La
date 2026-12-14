@@ -1,0 +1,64 @@
+sequenceDiagram
+    autonumber off
+
+    participant JSP as CustomerSearch.jsp
+    participant Controller as KiddaLaController
+    participant Action as CustomerSearchAction
+    participant DAO as CustomerSearchDBAccess
+    participant Customer as Customer
+    participant Utility as OrderControlUtility
+
+    JSP->>Controller: doPost(req:HttpServletRequest, res:HttpServletResponse):void
+    Note right of JSP: command="CustomerSearch"
+
+    Controller-->>Action: CustomerSearchAction()
+    Controller->>Action: execute(data:String[]):String[][]
+    Note right of Controller: data[0]=電話番号<br/>data[1]=カナ
+
+    Action-->>DAO: CustomerSearchDBAccess()
+    Note over Action,DAO: data[0], data[1]の半角スペースと全角スペースを取り除く
+
+    alt 電話番号（引数data[0]の値）が""と等しくない かつ カナ（引数data[1]の値）が""と等しい
+        Action->>DAO: searchCustomerByTel(tel:String):ArrayList<Customer>
+        Note left of Action: tel=電話番号
+
+        Note over DAO,Customer: ArrayList<Customer>インスタンスを生成する
+        loop rs.next()==true
+            DAO-->>Customer: Customer()
+            Note left of Customer: 引数(custId:int, custName:String<br/>kana:String, tel:String, address:String)
+        end
+        DAO-->>Action: list
+
+    else 電話番号（引数data[0]の値）が""と等しい かつ カナ（引数data[1]の値）が""と等しくない
+        Action->>DAO: searchCustomerByKana(kana:String):ArrayList<Customer>
+        Note left of Action: kana=カナ
+
+        Note over DAO,Customer: ArrayList<Customer>インスタンスを生成する
+        loop rs.next()==true
+            DAO-->>Customer: Customer()
+            Note left of Customer: 引数(custId:int, custName:String<br/>kana:String, tel:String, address:String)
+        end
+        DAO-->>Action: list
+
+    else 電話番号（引数data[0]の値）が""と等しくない かつ カナ（引数data[1]の値）が""と等しくない
+        Action->>DAO: searchCustomer(tel:String, kana:String):ArrayList<Customer>
+        Note left of Action: tel=電話番号<br/>kana=カナ
+
+        Note over DAO,Customer: ArrayList<Customer>インスタンスを生成する
+        loop rs.next()==true
+            DAO-->>Customer: Customer()
+            Note left of Customer: 引数(custId:int, custName:String<br/>kana:String, tel:String, address:String)
+        end
+        DAO-->>Action: list
+    end
+
+    opt listがnullと等しくない かつ listのサイズが0と等しくない
+        Action->>Utility: customerToArray(list:ArrayList<Customer>):String[][]
+        Utility-->>Action: customerData
+    end
+
+    Action-->>Controller: customerData
+    Note right of Controller: セッションスコープにcustomerDataを登録する
+
+    Controller-->>JSP: forward
+    Note right of JSP: セッションスコープからcustomerDataを取得する
