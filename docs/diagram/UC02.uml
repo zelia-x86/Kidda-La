@@ -48,12 +48,16 @@ actionOrderInputDisplay->daoOrderInputDisplayDBAccess: searchCustomerById(custId
 opt rs.next() == true
 create Customer
 daoOrderInputDisplayDBAccess -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
-daoOrderInputDisplayDBAccess-->>actionOrderInputDisplay: Customerオブジェクト
+daoOrderInputDisplayDBAccess-->>actionOrderInputDisplay: customer
 end
 deactivate daoOrderInputDisplayDBAccess
 
-actionOrderInputDisplay-->>Controller: Customerオブジェクト
+actionOrderInputDisplay-->>Controller: customer
 deactivate actionOrderInputDisplay
+
+note right of Controller
+    セッションスコープにcustomerを登録する
+end note
 
 Controller-->>actionItemMenuDisplayAction: ItemMenuDisplayAction()
 activate actionItemMenuDisplayAction
@@ -91,7 +95,18 @@ end
 actionItemMenuDisplayAction-->>Controller: itemData
 deactivate actionItemMenuDisplayAction
 
+
+note right of Controller
+    セッションスコープにitemDataを登録する
+end note
+
 Controller-->>JSP: forward
+
+
+note right of JSP
+    セッションスコープからcustomerとitemDataを取得する
+end note
+
 deactivate Controller
 deactivate JSP
 

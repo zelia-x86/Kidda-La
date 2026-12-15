@@ -1,6 +1,6 @@
 @startuml UC02
 hide footbox
-!theme plain
+' !theme plain
 
 skinparam responseMessageBelowArrow true
 skinparam BoxPadding 10
@@ -18,82 +18,70 @@ skinparam SequenceGroupBorderColor black
 participant "DeliveryConfirm\n.jsp" as JSP
 participant "KiddaLa\nController" as Controller
 
-participant OrderInputDisplayAction as actionOrderInputDisplay
-participant OrderInputDisplayDBAccess as daoOrderInputDisplayDBAccess
+participant OrderRegisterAction as actionOrderRegisterAction
 
-participant "Customer" as Customer
+participant OrderRegisterDBAccess as daoOrderRegisterDBAccess
+participant TaxSearchDBAccess as daoTaxSearchDBAccess
+participant OrderConfirmDBAccess as daoOrderConfirmDBAccess
+
+participant Customer
 participant OrderDetail
-
-participant ItemMenuDisplayAction as actionItemMenuDisplayAction
-participant ItemMenuDisplayDBAccess as daoItemMenuDisplayDBAccess
 participant Item
 
 participant "OrderControl\nUtility" as Utility
 
-' orderinput
-JSP->>Controller: doPost(req:HttpServletRequest,\nres:HttpServletResponse): void
 activate JSP
+    JSP->>Controller: doPost(req:HttpServletRequest,\nres:HttpServletResponse): void
+
     Note right of JSP
         command="OrderRegister"
     end note
 
-Controller-->>actionOrderInputDisplay: OrderInputDisplayAction()
-activate Controller
-activate actionOrderInputDisplay
-Controller->actionOrderInputDisplay: execute(custId: String): Customer
+    activate Controller
+        Note right of Controller
+            セッションスコープからcustomerとitemDataを取得する
+        end note
 
-actionOrderInputDisplay-->daoOrderInputDisplayDBAccess: OrderInputDisplayDBAccess()
-activate daoOrderInputDisplayDBAccess
-actionOrderInputDisplay->daoOrderInputDisplayDBAccess: searchCustomerById(custId: int)
-' todo
-opt rs.next() == true
-create Customer
-daoOrderInputDisplayDBAccess -->> Customer : Customer(custId: int, custName: String,\nkana: String, tel:String, address: String)
-daoOrderInputDisplayDBAccess-->>actionOrderInputDisplay: Customerオブジェクト
-end
-deactivate daoOrderInputDisplayDBAccess
+        Note right of Controller
+            ArrayList<OrderDetail>インスタンスを生成する
+        end note
+        loop i < itemData.length
+            create Item
+            Controller-->>Item: Item(itemId: String, itemName: String, size: String, price: int)
 
-actionOrderInputDisplay-->>Controller: Customerオブジェクト
-deactivate actionOrderInputDisplay
+            create Utility
+            Controller->Utility: getDate(): String
+            activate Utility
+                Utility-->>Controller: orderDate
+            deactivate Utility
 
-Controller-->>actionItemMenuDisplayAction: ItemMenuDisplayAction()
-activate actionItemMenuDisplayAction
-Controller->actionItemMenuDisplayAction: execute(): String[][]
+            create OrderDetail
+            Controller-->>OrderDetail: OrderDetail(no: int, customer: Customer, item: Item, orderDate: String,\nquantity: int, tax: Tax, status: int)
+        end
 
-actionItemMenuDisplayAction-->>daoItemMenuDisplayDBAccess: ItemMenuDisplayDBAccess()
-activate daoItemMenuDisplayDBAccess
-actionItemMenuDisplayAction->daoItemMenuDisplayDBAccess: searchAllItem(): ArrayList<Item>
+        Controller-->>actionOrderRegisterAction: OrderRegisterAction()
+        Controller->actionOrderRegisterAction: execute(orderDetailList: ArrayList<OrderDetail>): ArrayList<OrderDetail>
+        activate actionOrderRegisterAction
+            actionOrderRegisterAction-->>daoOrderRegisterDBAccess: OrderRegisterDBAccess()
+            actionOrderRegisterAction-->>daoOrderConfirmDBAccess: OrderConfirmDBAccess()
 
-note over daoItemMenuDisplayDBAccess, Item
-    ArrayList<Item>インスタンスを生成する
-end note
+            create daoTaxSearchDBAccess
+            actionOrderRegisterAction-->>daoTaxSearchDBAccess: TaxSearchDBAccess()
+            actionOrderRegisterAction->daoTaxSearchDBAccess: searchCurrentTax(): Tax
+            activate daoTaxSearchDBAccess
+                daoTaxSearchDBAccess-->>actionOrderRegisterAction: tax
+            deactivate daoTaxSearchDBAccess
 
-loop rs.next() == true
-    create Item
-    daoItemMenuDisplayDBAccess-->>Item: Item(itemId: String, itemName: String,\nsize: String, price: int)
-end
+            loop orderDetail: orderDetailList
+                
+            end
+            
 
 
-
-daoItemMenuDisplayDBAccess-->>actionItemMenuDisplayAction: list
-deactivate daoItemMenuDisplayDBAccess
-
-opt listがnullと等しくないかつlistのサイズが0と等しくない
-
-    create Utility
-    actionItemMenuDisplayAction -> Utility : itemToArray(list: ArrayList<Item>): String[][]
-    activate Utility
-
-    Utility -->> actionItemMenuDisplayAction : itemData
-    deactivate Utility
-
-end
-
-actionItemMenuDisplayAction-->>Controller: itemData
-deactivate actionItemMenuDisplayAction
-
-Controller-->>JSP: forward
-deactivate Controller
+            actionOrderRegisterAction-->>Controller: orderDetailList
+        deactivate actionOrderRegisterAction
+        
+        
+    deactivate Controller
 deactivate JSP
-
 @enduml
