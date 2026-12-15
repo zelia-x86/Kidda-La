@@ -26,7 +26,7 @@ public class DeliveryCompleteDBAccessTest {
             assertEquals(1, getStatus(db));
 
             // 配送完了処理
-            int result = dao.completeDeliveryByCustId(1);
+            int result = dao.completeDeliveryByCustId(17);
 
             // 更新件数を確認
             assertEquals(1, result);
@@ -50,7 +50,7 @@ public class DeliveryCompleteDBAccessTest {
             PreparedStatement stmt = con.prepareStatement(
                 "INSERT INTO ORDERDETAIL "
                 + "(CUSTID, ITEMID, ORDERDATE, QUANTITY, TAXID, STATUS) "
-                + "VALUES (1, 'D001', '2026-12-27', 3, 3, 1)"
+                + "VALUES (17, 'D001', '2026-12-27', 3, 3, 1)"
             );
 
             stmt.executeUpdate();
@@ -68,7 +68,7 @@ public class DeliveryCompleteDBAccessTest {
         try {
             PreparedStatement stmt = con.prepareStatement(
                 "SELECT STATUS FROM ORDERDETAIL "
-                + "WHERE CUSTID = 1 "
+                + "WHERE CUSTID = 17 "
                 + "AND ITEMID = 'D001' "
                 + "AND ORDERDATE = '2026-12-27' "
                 + "AND QUANTITY = 3 "
@@ -95,7 +95,7 @@ public class DeliveryCompleteDBAccessTest {
         try {
             PreparedStatement stmt = con.prepareStatement(
                 "DELETE FROM ORDERDETAIL "
-                + "WHERE CUSTID = 1 "
+                + "WHERE CUSTID = 17 "
                 + "AND ITEMID = 'D001' "
                 + "AND ORDERDATE = '2026-12-27' "
                 + "AND QUANTITY = 3 "
