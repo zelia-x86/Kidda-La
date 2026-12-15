@@ -9,7 +9,9 @@
 
 package model;
 
-public class OrderDetail {
+import java.io.Serializable;
+
+public class OrderDetail implements Serializable {
 	private long no;
 	private Customer customer;
 	private Item item;
