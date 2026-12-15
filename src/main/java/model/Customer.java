@@ -9,7 +9,9 @@
 
 package model;
 
-public class Customer {
+import java.io.Serializable;
+
+public class Customer implements Serializable {
 
 	private int custId;
 	private String custName;

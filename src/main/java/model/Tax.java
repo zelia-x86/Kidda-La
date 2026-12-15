@@ -9,7 +9,9 @@
 
 package model;
 
-public class Tax {
+import java.io.Serializable;
+
+public class Tax implements Serializable {
 	
 	private int taxId;
 	private double rate;
